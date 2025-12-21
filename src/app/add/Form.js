@@ -102,7 +102,7 @@ export default function Form() {
               <input
                 {...register("contact", { required: true })}
                 type="tel"
-                placeholder="+1 (555) 000-0000"
+                placeholder="9234671827"
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:bg-white focus:border-sky-400 focus:ring-4 focus:ring-sky-500/10 transition-all duration-200 outline-none placeholder:text-gray-400"
               />
             </div>
