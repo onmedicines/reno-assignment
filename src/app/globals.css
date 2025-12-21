@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-secondary: #fbbf24;
+  --color-accent: #06b6d4;
+  --font-family-display: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-family-display);
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #f8fafc 100%);
+  min-height: 100vh;
+}

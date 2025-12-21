@@ -15,7 +15,7 @@ export default async function SchoolCards() {
   const schools = await getSchools();
 
   return (
-    <>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {schools.schools.map((school) => (
         <SchoolCard
           key={school.id}
@@ -25,6 +25,6 @@ export default async function SchoolCards() {
           city={school.city}
         />
       ))}
-    </>
+    </div>
   );
 }

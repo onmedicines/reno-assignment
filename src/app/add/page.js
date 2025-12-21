@@ -1,5 +1,9 @@
 import Form from "./Form";
 
 export default function AddSchool() {
-  return <Form />;
+  return (
+    <main>
+      <Form />
+    </main>
+  );
 }
