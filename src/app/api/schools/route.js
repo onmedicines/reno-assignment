@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db";
 import { schoolSchema } from "@/validators/school_schema";
-import { randomUUID } from "node:crypto";
-import path from "node:path";
-import { writeFile, mkdir } from "node:fs/promises";
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  secure: true,
+});
 
 export async function GET() {
   const [rows] = await pool.query("SELECT * FROM schools");
@@ -23,15 +25,26 @@ export async function POST(request) {
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-    const filename = randomUUID() + path.extname(file.name);
-    const uploadDir = path.join(process.cwd(), "public/schoolImages");
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, filename), buffer);
-    console.log(path.join(uploadDir, filename));
+    const cloudinaryResponse = await new Promise((resolve, reject) => {
+      cloudinary.uploader
+        .upload_stream({ folder: "school_images" }, (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        })
+        .end(buffer);
+    });
 
     const sql =
       "INSERT INTO schools (name, address, city, state, contact, image, email_id) values(?,?,?,?,?,?,?)";
-    const values = [name, address, city, state, contact, filename, emailId];
+    const values = [
+      name,
+      address,
+      city,
+      state,
+      contact,
+      cloudinaryResponse.secure_url,
+      emailId,
+    ];
     await pool.execute(sql, values);
 
     return NextResponse.json({ message: "School created" });
