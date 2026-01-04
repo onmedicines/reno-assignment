@@ -22,8 +22,8 @@ export default function RootLayout({ children }) {
                 href={"/add"}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-sky-500 text-white font-semibold rounded-full shadow-lg shadow-sky-500/30 hover:shadow-xl hover:bg-sky-600 hover:scale-105 transition-all duration-300"
               >
-                <span className="text-lg">+</span>
-                Add School
+                <span className="text-lg mb-1">+</span>
+                <span className="hidden sm:inline">Add School</span>
               </Link>
             </div>
           </div>
