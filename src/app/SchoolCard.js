@@ -6,7 +6,7 @@ export default function SchoolCard({ imageUrl, name, address, city }) {
       <div className="relative overflow-hidden">
         <Image
           alt="school image"
-          src={"/schoolImages/" + imageUrl}
+          src={imageUrl}
           width={400}
           height={250}
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
